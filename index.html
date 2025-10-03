@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Namoro</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace,;
+            text-align: center;
+            background-color: #ffd5d5;
+            padding: 50px;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #000000;
+        }
+
+        .buttons-container {
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ddd;
+        }
+
+        .btn-sim {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-nao {
+            background-color: #f44336;
+            color: white;
+        }
+
+        /* Estilo para os confetes */
+        .confete {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff0;
+            border-radius: 50%;
+            animation: confete-animation 2s ease-out forwards;
+        }
+
+        @keyframes confete-animation {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Você quer namorar comigo?</h1>
+    
+    <div class="buttons-container">
+        <button class="btn btn-sim" id="btn-sim">Sim</button>
+        <button class="btn btn-nao">Não</button>
+    </div>
+
+    <script>
+        // Função para criar confetes
+        function criarConfetes() {
+            for (let i = 0; i < 200; i++) { // Aumentei a quantidade de confetes para 200
+                const confete = document.createElement('div');
+                
+                // Posições aleatórias para os confetes
+                const x = Math.random() * window.innerWidth - 50; // Posição horizontal
+                const y = Math.random() * window.innerHeight - 50; // Posição vertical
+                
+                // Adicionando variação nas cores dos confetes para um efeito mais legal
+                const cor = `hsl(${Math.random() * 360}, 100%, 50%)`;  // Cor aleatória
+
+                confete.style.backgroundColor = cor;
+                confete.style.left = `${x}px`;
+                confete.style.top = `${y}px`;
+                confete.classList.add('confete');
+                document.body.appendChild(confete);
+
+                // Remover o confete após a animação
+                setTimeout(() => {
+                    confete.remove();
+                }, 2000);
+            }
+        }
+
+        // Adiciona o evento de click no botão "Sim"
+        document.getElementById('btn-sim').addEventListener('click', function() {
+            criarConfetes(); // Cria confetes quando clicar no botão "Sim"
+        });
+    </script>
+
+</body>
+</html>
